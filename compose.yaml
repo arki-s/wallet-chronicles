@@ -24,5 +24,23 @@ services:
     depends_on:
       - backend
 
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    env_file:
+      - ./.env.migrate
+    environment:
+      PYTHONUNBUFFERED: "1"
+    profiles:
+      - migration
+    command:
+      - python
+      - manage.py
+      - migrate
+      - --plan
+    volumes:
+      - ./backend:/app
+
 volumes:
   frontend_node_modules:
